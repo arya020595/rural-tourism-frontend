@@ -16,7 +16,7 @@ import { NetworkService } from '../../services/network.service';
 import { ProductService } from '../../services/product.service';
 import { QuotationService } from '../../services/quotation.service';
 import { ToastService } from '../../services/toast.service';
-import { activityDateKey, activityTime, formatTime12h } from '../../utils/activity-date.util';
+import { activityDateKey, activityTime } from '../../utils/activity-date.util';
 import { packageItemDays } from '../../utils/package-item-dates.util';
 import {
   DEFAULT_QUOTATION_NOTES,
@@ -48,12 +48,9 @@ interface ItemRow {
   activityTime: string;
   checkInDate: string;
   checkOutDate: string;
-  checkInTime: string;
-  checkOutTime: string;
 }
 
 type ItemDateField = 'activityDate' | 'checkInDate' | 'checkOutDate';
-type ItemTimeField = 'activityTime' | 'checkInTime' | 'checkOutTime';
 
 function todayIso(): string {
   const now = new Date();
@@ -76,8 +73,6 @@ function emptyRow(): ItemRow {
     activityTime: '',
     checkInDate: '',
     checkOutDate: '',
-    checkInTime: '',
-    checkOutTime: '',
   };
 }
 
@@ -141,11 +136,8 @@ export class QuotationFormPage {
     field: 'activityDate',
   };
   itemDateSheetExtraDates: string[] = [];
-  itemTimePicker: { open: boolean; index: number; field: ItemTimeField } = {
-    open: false,
-    index: -1,
-    field: 'activityTime',
-  };
+  itemTimePicker = { open: false, index: -1 };
+  pendingItemTime = '';
 
   constructor(
     private route: ActivatedRoute,
@@ -239,8 +231,6 @@ export class QuotationFormPage {
       activityTime: activityTime(item.activity_date) || '',
       checkInDate: activityDateKey(item.check_in_date),
       checkOutDate: activityDateKey(item.check_out_date),
-      checkInTime: activityTime(item.check_in_time) || '',
-      checkOutTime: activityTime(item.check_out_time) || '',
     }));
     if (this.items.length === 0) this.items = [emptyRow()];
     new Set(this.items.map((item) => item.companyId).filter(Boolean)).forEach((companyId) =>
@@ -430,8 +420,6 @@ export class QuotationFormPage {
     item.activityTime = '';
     item.checkInDate = '';
     item.checkOutDate = '';
-    item.checkInTime = '';
-    item.checkOutTime = '';
   }
 
   /**
@@ -554,37 +542,44 @@ export class QuotationFormPage {
     return !!item && this.isOwn(item);
   }
 
-  openItemTime(index: number, field: ItemTimeField = 'activityTime'): void {
-    this.itemTimePicker = { open: true, index, field };
+  openItemTime(index: number): void {
+    const item = this.items[index];
+    const now = new Date();
+    this.pendingItemTime =
+      item?.activityTime ||
+      `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+    this.itemTimePicker = { open: true, index };
   }
 
   closeItemTime(): void {
     this.itemTimePicker = { ...this.itemTimePicker, open: false };
   }
 
-  /** '' clears the time — it is optional. */
-  onItemTimeSelected(time: string): void {
+  onPendingItemTimeChange(event: CustomEvent): void {
+    const raw = event.detail?.value;
+    const value = Array.isArray(raw) ? raw[0] : raw;
+    const match = String(value || '').match(/(\d{2}):(\d{2})/);
+    if (match) this.pendingItemTime = `${match[1]}:${match[2]}`;
+  }
+
+  applyItemTime(): void {
     const item = this.items[this.itemTimePicker.index];
-    if (item) item[this.itemTimePicker.field] = time;
+    if (item) item.activityTime = this.pendingItemTime;
     this.closeItemTime();
   }
 
-  get itemTimeValue(): string {
-    return this.items[this.itemTimePicker.index]?.[this.itemTimePicker.field] || '';
+  clearItemTime(): void {
+    const item = this.items[this.itemTimePicker.index];
+    if (item) item.activityTime = '';
+    this.closeItemTime();
   }
 
-  get itemTimeTitle(): string {
-    switch (this.itemTimePicker.field) {
-      case 'checkInTime':
-        return 'Masa Daftar Masuk/Check-in Time';
-      case 'checkOutTime':
-        return 'Masa Daftar Keluar/Check-out Time';
-      default:
-        return 'Masa/Time';
-    }
+  timeDisplay(value?: string): string {
+    const match = String(value || '').match(/^(\d{1,2}):(\d{2})/);
+    if (!match) return '';
+    const hours = Number(match[1]);
+    return `${String(hours % 12 || 12).padStart(2, '0')}:${match[2]} ${hours >= 12 ? 'PM' : 'AM'}`;
   }
-
-  readonly timeDisplay = formatTime12h;
 
   /* ── Save ────────────────────────────────────────────────────────── */
 
@@ -671,8 +666,6 @@ export class QuotationFormPage {
             : null,
         check_in_date: item.productType === 'accommodation' ? item.checkInDate : null,
         check_out_date: item.productType === 'accommodation' ? item.checkOutDate : null,
-        check_in_time: item.productType === 'accommodation' ? item.checkInTime || null : null,
-        check_out_time: item.productType === 'accommodation' ? item.checkOutTime || null : null,
       })),
     };
   }

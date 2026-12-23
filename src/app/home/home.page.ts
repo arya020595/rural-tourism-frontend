@@ -589,7 +589,7 @@ export class HomePage implements OnInit {
         const visitText = isPackage
           ? ownItems.map((p: any) => whenText(packageItemWhen(p))).filter(Boolean).join('; ')
           : row.type === 'Accommodation'
-            ? whenText(packageItemWhen({ product_type: 'accommodation', check_in_date: item?.check_in_date, check_out_date: item?.check_out_date, check_in_time: item?.check_in_time, check_out_time: item?.check_out_time }))
+            ? whenText(packageItemWhen({ product_type: 'accommodation', check_in_date: item?.check_in_date, check_out_date: item?.check_out_date }))
             : whenText(packageItemWhen({ product_type: 'activity', activity_date: item?.activity_date }));
         const raw = item?.receipt_created_at || item?.created_at || item?.createdAt;
         const date = raw ? new Date(raw) : null;

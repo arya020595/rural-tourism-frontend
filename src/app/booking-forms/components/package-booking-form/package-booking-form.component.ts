@@ -13,8 +13,7 @@ import { FormsModule } from '@angular/forms';
 import { IonicModule } from '@ionic/angular';
 import { CompanyService } from '../../../services/company.service';
 import { ProductService } from '../../../services/product.service';
-import { BookingTimeSheetComponent } from '../booking-time-sheet/booking-time-sheet.component';
-import { activityDateKey, activityTime, formatTime12h } from '../../../utils/activity-date.util';
+import { activityDateKey, activityTime } from '../../../utils/activity-date.util';
 import { packageItemDays } from '../../../utils/package-item-dates.util';
 import { AuthService } from '../../../services/auth.service';
 import { OfflineQueueService } from '../../../services/offline-queue.service';
@@ -35,7 +34,7 @@ type PackageProductType = 'activity' | 'accommodation';
   templateUrl: './package-booking-form.component.html',
   styleUrls: ['./package-booking-form.component.scss'],
   standalone: true,
-  imports: [CommonModule, FormsModule, IonicModule, BookingDateSheetComponent, BookingTimeSheetComponent],
+  imports: [CommonModule, FormsModule, IonicModule, BookingDateSheetComponent],
 })
 export class PackageBookingFormComponent implements OnInit, OnChanges {
   @Input() booking: BookingDetail | null = null;
@@ -103,8 +102,6 @@ export class PackageBookingFormComponent implements OnInit, OnChanges {
     activityTime?: string;
     checkInDate?: string;
     checkOutDate?: string;
-    checkInTime?: string;
-    checkOutTime?: string;
   }> = [{ companyId: undefined, price: '', description: '' }];
 
   // Shared date pop-up / time picker for the package items.
@@ -113,14 +110,11 @@ export class PackageBookingFormComponent implements OnInit, OnChanges {
     index: number;
     field: 'activityDate' | 'checkInDate' | 'checkOutDate';
   } = { open: false, index: -1, field: 'activityDate' };
-  itemTimePicker: {
-    open: boolean;
-    index: number;
-    field: 'activityTime' | 'checkInTime' | 'checkOutTime';
-  } = { open: false, index: -1, field: 'activityTime' };
+  itemTimePicker = { open: false, index: -1 };
   // Days already picked in this package's other own-company items, marked in
   // the item date pop-up before the package is saved. Set when it opens.
   itemDateSheetExtraDates: string[] = [];
+  pendingItemTime = '';
 
   constructor(
     private companyService: CompanyService,
@@ -312,13 +306,11 @@ export class PackageBookingFormComponent implements OnInit, OnChanges {
     this.filteredServices[index] = this.getServicesForItem(index);
   }
 
-  private clearItemDates(item: { activityDate?: string; activityTime?: string; checkInDate?: string; checkOutDate?: string; checkInTime?: string; checkOutTime?: string }): void {
+  private clearItemDates(item: { activityDate?: string; activityTime?: string; checkInDate?: string; checkOutDate?: string }): void {
     item.activityDate = '';
     item.activityTime = '';
     item.checkInDate = '';
     item.checkOutDate = '';
-    item.checkInTime = '';
-    item.checkOutTime = '';
   }
 
   // ---- Package item dates ----
@@ -397,38 +389,51 @@ export class PackageBookingFormComponent implements OnInit, OnChanges {
     return !!myCompanyId && Number(item?.companyId || 0) === myCompanyId;
   }
 
-  openItemTimePicker(index: number, field: 'activityTime' | 'checkInTime' | 'checkOutTime' = 'activityTime'): void {
+  openItemTimePicker(index: number): void {
     if (this.isViewMode) return;
-    this.itemTimePicker = { open: true, index, field };
+    const item = this.packageItems[index];
+    const now = new Date();
+    this.pendingItemTime =
+      item?.activityTime ||
+      `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+    this.itemTimePicker = { open: true, index };
   }
 
   closeItemTimePicker(): void {
     this.itemTimePicker = { ...this.itemTimePicker, open: false };
   }
 
-  /** '' clears the time — it is optional. */
-  onItemTimeSelected(time: string): void {
-    const item = this.packageItems[this.itemTimePicker.index];
-    if (item) item[this.itemTimePicker.field] = time;
-    this.closeItemTimePicker();
-  }
-
-  get itemTimeValue(): string {
-    return this.packageItems[this.itemTimePicker.index]?.[this.itemTimePicker.field] || '';
-  }
-
-  get itemTimeTitle(): string {
-    switch (this.itemTimePicker.field) {
-      case 'checkInTime':
-        return 'Masa Daftar Masuk/Check-in Time';
-      case 'checkOutTime':
-        return 'Masa Daftar Keluar/Check-out Time';
-      default:
-        return 'Masa/Time';
+  onPendingItemTimeChange(event: CustomEvent): void {
+    const raw = event.detail?.value;
+    const value = Array.isArray(raw) ? raw[0] : raw;
+    // ion-datetime may emit a full ISO string; the first HH:mm is the time.
+    const match = String(value || '').match(/(\d{2}):(\d{2})/);
+    if (match) {
+      this.pendingItemTime = `${match[1]}:${match[2]}`;
     }
   }
 
-  readonly itemTimeDisplay = formatTime12h;
+  applyItemTime(): void {
+    const item = this.packageItems[this.itemTimePicker.index];
+    if (item) item.activityTime = this.pendingItemTime;
+    this.closeItemTimePicker();
+  }
+
+  /** Time is optional — let the operator remove it again. */
+  clearItemTime(): void {
+    const item = this.packageItems[this.itemTimePicker.index];
+    if (item) item.activityTime = '';
+    this.closeItemTimePicker();
+  }
+
+  /** "HH:mm" (24h) shown as "07:30 PM". */
+  itemTimeDisplay(value?: string): string {
+    const match = String(value || '').match(/^(\d{1,2}):(\d{2})/);
+    if (!match) return '';
+    const hours24 = Number(match[1]);
+    const period = hours24 >= 12 ? 'PM' : 'AM';
+    return `${String(hours24 % 12 || 12).padStart(2, '0')}:${match[2]} ${period}`;
+  }
 
   /** The company's services of the row's product type (all if no type yet). */
   private getServicesForItem(
@@ -644,8 +649,6 @@ export class PackageBookingFormComponent implements OnInit, OnChanges {
         activityTime: item.productType === 'activity' ? item.activityTime || '' : '',
         checkInDate: item.productType === 'accommodation' ? item.checkInDate || '' : '',
         checkOutDate: item.productType === 'accommodation' ? item.checkOutDate || '' : '',
-        checkInTime: item.productType === 'accommodation' ? item.checkInTime || '' : '',
-        checkOutTime: item.productType === 'accommodation' ? item.checkOutTime || '' : '',
       })),
       operatorName: this.operatorName,
     });
@@ -723,8 +726,6 @@ export class PackageBookingFormComponent implements OnInit, OnChanges {
           activityTime: activityTime(it.activity_date ?? it.activityDate) || it.activityTime || '',
           checkInDate: activityDateKey(it.check_in_date ?? it.checkInDate),
           checkOutDate: activityDateKey(it.check_out_date ?? it.checkOutDate),
-          checkInTime: activityTime(it.check_in_time ?? it.checkInTime) || '',
-          checkOutTime: activityTime(it.check_out_time ?? it.checkOutTime) || '',
         };
       });
 
