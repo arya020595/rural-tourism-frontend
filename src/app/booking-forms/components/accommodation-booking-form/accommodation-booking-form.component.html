@@ -83,6 +83,40 @@
       </div>
     </div>
 
+    <div class="field-grid two-col">
+      <div class="field">
+        <label>Masa Daftar Masuk/Check In Time (pilihan/optional)</label>
+        <div class="input-with-icon">
+          <input
+            type="text"
+            class="time-display"
+            readonly
+            placeholder="--:-- --"
+            [value]="displayTime(checkInTime)"
+            name="acCheckInTime"
+            (click)="openTimeSheet('in')"
+          />
+          <ion-icon name="time-outline" aria-hidden="true" (click)="openTimeSheet('in')"></ion-icon>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Masa Daftar Keluar/Check Out Time (pilihan/optional)</label>
+        <div class="input-with-icon">
+          <input
+            type="text"
+            class="time-display"
+            readonly
+            placeholder="--:-- --"
+            [value]="displayTime(checkOutTime)"
+            name="acCheckOutTime"
+            (click)="openTimeSheet('out')"
+          />
+          <ion-icon name="time-outline" aria-hidden="true" (click)="openTimeSheet('out')"></ion-icon>
+        </div>
+      </div>
+    </div>
+
     <div class="field-grid one-col">
       <div class="field">
         <label>{{ n(4) }}. Nama Penuh Pelancong/Tourist Full Name<span class="required">*</span></label>
@@ -483,4 +517,12 @@
     (dateSelected)="onDateSelected($event)"
     (dismissed)="dateSheetTarget = null"
   ></app-booking-date-sheet>
+
+  <app-booking-time-sheet
+    [title]="timeSheetTarget === 'out' ? 'Masa Daftar Keluar/Check Out Time' : 'Masa Daftar Masuk/Check In Time'"
+    [isOpen]="timeSheetTarget !== null"
+    [value]="timeSheetTarget === 'out' ? checkOutTime : checkInTime"
+    (timeSelected)="onTimeSelected($event)"
+    (dismissed)="timeSheetTarget = null"
+  ></app-booking-time-sheet>
 </form>

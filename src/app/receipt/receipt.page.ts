@@ -1,3 +1,4 @@
+import { formatTime12h } from '../utils/activity-date.util';
 import {
   AfterViewInit,
   ChangeDetectorRef,
@@ -21,6 +22,7 @@ import { OfflineQueueService } from '../services/offline-queue.service';
   styleUrls: ['./receipt.page.scss'],
 })
 export class ReceiptPage implements OnInit, AfterViewInit {
+  readonly displayTime = formatTime12h;
   receiptId: any;
   receipt: any;
   pdfUrl: string = '';
@@ -234,6 +236,8 @@ export class ReceiptPage implements OnInit, AfterViewInit {
       ),
       check_in_date: record?.check_in_date || record?.checkInDate || null,
       check_out_date: record?.check_out_date || record?.checkOutDate || null,
+      check_in_time: record?.check_in_time || record?.checkInTime || null,
+      check_out_time: record?.check_out_time || record?.checkOutTime || null,
       total_night: Number(record?.total_of_night ?? record?.nights ?? 0),
       total_rooms: totalRooms,
       status: String(record?.status || 'paid'),
