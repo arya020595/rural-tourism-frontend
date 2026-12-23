@@ -26,11 +26,3 @@ export function activityTime(value: unknown): string | undefined {
   const timeOnly = raw.match(/^(\d{1,2}):(\d{2})/);
   return timeOnly ? `${timeOnly[1].padStart(2, '0')}:${timeOnly[2]}` : undefined;
 }
-
-/** "15:00" / "15:00:00" / an activity_date shown as "03:00 PM"; '' without a time. */
-export function formatTime12h(value: unknown): string {
-  const time = activityTime(value);
-  if (!time) return '';
-  const [h, m] = time.split(':').map(Number);
-  return `${String(h % 12 || 12).padStart(2, '0')}:${String(m).padStart(2, '0')} ${h >= 12 ? 'PM' : 'AM'}`;
-}

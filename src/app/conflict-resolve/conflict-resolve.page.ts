@@ -71,8 +71,6 @@ export class ConflictResolvePage implements OnInit {
       activity_date: 'Activity Date',
       check_in_date: 'Check-In Date',
       check_out_date: 'Check-Out Date',
-      check_in_time: 'Check-In Time',
-      check_out_time: 'Check-Out Time',
       total_of_night: 'Nights',
       status: 'Status',
     };
