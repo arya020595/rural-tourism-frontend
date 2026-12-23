@@ -455,39 +455,6 @@
               </div>
             </div>
           </div>
-
-          <div class="field-grid two-col" *ngIf="item.productType === 'accommodation'">
-            <div class="field">
-              <label>Masa Daftar Masuk/Check-in Time (pilihan/optional)</label>
-              <div class="input-with-icon">
-                <input
-                  type="text"
-                  class="time-display"
-                  readonly
-                  placeholder="--:-- --"
-                  [value]="itemTimeDisplay(item.checkInTime)"
-                  name="pkgTI1_{{ i }}"
-                  (click)="openItemTimePicker(i, 'checkInTime')"
-                />
-                <ion-icon name="time-outline" aria-hidden="true" (click)="openItemTimePicker(i, 'checkInTime')"></ion-icon>
-              </div>
-            </div>
-            <div class="field">
-              <label>Masa Daftar Keluar/Check-out Time (pilihan/optional)</label>
-              <div class="input-with-icon">
-                <input
-                  type="text"
-                  class="time-display"
-                  readonly
-                  placeholder="--:-- --"
-                  [value]="itemTimeDisplay(item.checkOutTime)"
-                  name="pkgTO1_{{ i }}"
-                  (click)="openItemTimePicker(i, 'checkOutTime')"
-                />
-                <ion-icon name="time-outline" aria-hidden="true" (click)="openItemTimePicker(i, 'checkOutTime')"></ion-icon>
-              </div>
-            </div>
-          </div>
         </div>
 
         <div class="add-more-wrap">
@@ -799,39 +766,6 @@
               </div>
             </div>
           </div>
-
-          <div class="field-grid two-col" *ngIf="item.productType === 'accommodation'">
-            <div class="field">
-              <label>Masa Daftar Masuk/Check-in Time (pilihan/optional)</label>
-              <div class="input-with-icon">
-                <input
-                  type="text"
-                  class="time-display"
-                  readonly
-                  placeholder="--:-- --"
-                  [value]="itemTimeDisplay(item.checkInTime)"
-                  name="pkgTI2_{{ i }}"
-                  (click)="openItemTimePicker(i, 'checkInTime')"
-                />
-                <ion-icon name="time-outline" aria-hidden="true" (click)="openItemTimePicker(i, 'checkInTime')"></ion-icon>
-              </div>
-            </div>
-            <div class="field">
-              <label>Masa Daftar Keluar/Check-out Time (pilihan/optional)</label>
-              <div class="input-with-icon">
-                <input
-                  type="text"
-                  class="time-display"
-                  readonly
-                  placeholder="--:-- --"
-                  [value]="itemTimeDisplay(item.checkOutTime)"
-                  name="pkgTO2_{{ i }}"
-                  (click)="openItemTimePicker(i, 'checkOutTime')"
-                />
-                <ion-icon name="time-outline" aria-hidden="true" (click)="openItemTimePicker(i, 'checkOutTime')"></ion-icon>
-              </div>
-            </div>
-          </div>
         </div>
 
         <div class="add-more-wrap">
@@ -927,11 +861,38 @@
     (dismissed)="closeItemDateSheet()"
   ></app-booking-date-sheet>
 
-  <app-booking-time-sheet
-    [title]="itemTimeTitle"
+  <ion-modal
     [isOpen]="itemTimePicker.open"
-    [value]="itemTimeValue"
-    (timeSelected)="onItemTimeSelected($event)"
-    (dismissed)="closeItemTimePicker()"
-  ></app-booking-time-sheet>
+    (didDismiss)="closeItemTimePicker()"
+    cssClass="time-picker-modal"
+  >
+    <ng-template>
+      <ion-content class="time-modal-content">
+        <div class="time-modal-inner">
+          <h3>Masa/Time</h3>
+          <ion-datetime
+            presentation="time"
+            hourCycle="h12"
+            [preferWheel]="true"
+            [showDefaultButtons]="false"
+            [value]="pendingItemTime"
+            (ionChange)="onPendingItemTimeChange($event)"
+          ></ion-datetime>
+        </div>
+      </ion-content>
+      <ion-footer class="time-modal-footer">
+        <div class="time-modal-actions">
+          <button type="button" class="time-modal-btn cancel" (click)="clearItemTime()">
+            Clear
+          </button>
+          <button type="button" class="time-modal-btn cancel" (click)="closeItemTimePicker()">
+            Cancel
+          </button>
+          <button type="button" class="time-modal-btn apply" (click)="applyItemTime()">
+            Set
+          </button>
+        </div>
+      </ion-footer>
+    </ng-template>
+  </ion-modal>
 </form>

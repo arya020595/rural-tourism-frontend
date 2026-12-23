@@ -47,14 +47,14 @@
             <div class="receipt-row receipt-row--checkin">
               <div class="row-label">DAFTAR MASUK/<em>CHECK-IN</em></div>
               <div class="row-value">
-                {{ formatMyDate(receipt?.check_in_date) }}{{ receipt?.check_in_time ? ', ' + displayTime(receipt?.check_in_time) : '' }}
+                {{ formatMyDate(receipt?.check_in_date) }}
               </div>
             </div>
 
             <div class="receipt-row receipt-row--checkout">
               <div class="row-label">DAFTAR KELUAR/<em>CHECK-OUT</em></div>
               <div class="row-value">
-                {{ formatMyDate(receipt?.check_out_date) }}{{ receipt?.check_out_time ? ', ' + displayTime(receipt?.check_out_time) : '' }}
+                {{ formatMyDate(receipt?.check_out_date) }}
               </div>
             </div>
 

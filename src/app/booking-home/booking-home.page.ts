@@ -14,7 +14,7 @@ import {
 import { SyncService } from '../services/sync.service';
 import { ToastService } from '../services/toast.service';
 import { BookingDetail, BookingRow } from './booking-home.models';
-import { activityDateKey, activityTime, formatTime12h } from '../utils/activity-date.util';
+import { activityDateKey, activityTime } from '../utils/activity-date.util';
 import { packageDays, packageItemDays } from '../utils/package-item-dates.util';
 
 interface CalendarCell {
@@ -567,12 +567,10 @@ export class BookingHomePage implements OnInit {
           const checkOut = activityDateKey(item?.check_out_date);
           let when = '';
           if (type === 'accommodation' && checkIn) {
-            const withTime = (date: string, t: unknown) =>
-              formatTime12h(t) ? `${ddmmyyyy(date)}, ${formatTime12h(t)}` : ddmmyyyy(date);
-            const start = withTime(checkIn, item?.check_in_time);
-            when = checkOut ? `${start} – ${withTime(checkOut, item?.check_out_time)}` : start;
+            when = checkOut ? `${ddmmyyyy(checkIn)} – ${ddmmyyyy(checkOut)}` : ddmmyyyy(checkIn);
           } else if (time) {
-            when = formatTime12h(time);
+            const [h, m] = time.split(':').map(Number);
+            when = `${String(h % 12 || 12).padStart(2, '0')}:${String(m).padStart(2, '0')} ${h >= 12 ? 'PM' : 'AM'}`;
           }
           return {
             id: String(booking.id),
@@ -791,8 +789,6 @@ export class BookingHomePage implements OnInit {
         type === 'Accommodation'
           ? this.formatDateForInput(record?.check_out_date)
           : undefined,
-      checkInTime: record?.check_in_time || undefined,
-      checkOutTime: record?.check_out_time || undefined,
       nights:
         type === 'Accommodation'
           ? this.toNumber(record?.total_of_night)
