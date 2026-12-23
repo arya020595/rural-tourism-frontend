@@ -334,6 +334,8 @@ export class EreceiptAddPage implements OnInit {
       product_name: product.name,
       check_in_date: this.normalizeDateInput(payload.checkInDate),
       check_out_date: this.normalizeDateInput(payload.checkOutDate),
+      check_in_time: payload.checkInTime || null,
+      check_out_time: payload.checkOutTime || null,
       total_of_night:
         payload.nights !== undefined && payload.nights !== ''
           ? Number(payload.nights)
@@ -394,6 +396,8 @@ export class EreceiptAddPage implements OnInit {
           : null,
         check_in_date: item.checkInDate || null,
         check_out_date: item.checkOutDate || null,
+        check_in_time: item.checkInTime || null,
+        check_out_time: item.checkOutTime || null,
       })),
     };
   }

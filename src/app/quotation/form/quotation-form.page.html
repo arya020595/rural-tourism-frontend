@@ -393,6 +393,39 @@
                   </div>
                 </div>
               </div>
+
+              <div class="field-grid two-col" *ngIf="item.productType === 'accommodation'">
+                <div class="field">
+                  <label>Masa Daftar Masuk/Check-in Time (pilihan/optional)</label>
+                  <div class="input-with-icon">
+                    <input
+                      type="text"
+                      class="time-display"
+                      readonly
+                      placeholder="--:-- --"
+                      [value]="timeDisplay(item.checkInTime)"
+                      name="qtInTime_{{ i }}"
+                      (click)="openItemTime(i, 'checkInTime')"
+                    />
+                    <ion-icon name="time-outline" aria-hidden="true" (click)="openItemTime(i, 'checkInTime')"></ion-icon>
+                  </div>
+                </div>
+                <div class="field">
+                  <label>Masa Daftar Keluar/Check-out Time (pilihan/optional)</label>
+                  <div class="input-with-icon">
+                    <input
+                      type="text"
+                      class="time-display"
+                      readonly
+                      placeholder="--:-- --"
+                      [value]="timeDisplay(item.checkOutTime)"
+                      name="qtOutTime_{{ i }}"
+                      (click)="openItemTime(i, 'checkOutTime')"
+                    />
+                    <ion-icon name="time-outline" aria-hidden="true" (click)="openItemTime(i, 'checkOutTime')"></ion-icon>
+                  </div>
+                </div>
+              </div>
             </div>
 
             <div class="add-more-wrap">
@@ -478,28 +511,11 @@
     (dismissed)="closeItemDate()"
   ></app-booking-date-sheet>
 
-  <ion-modal [isOpen]="itemTimePicker.open" (didDismiss)="closeItemTime()" cssClass="time-picker-modal">
-    <ng-template>
-      <ion-content class="time-modal-content">
-        <div class="time-modal-inner">
-          <h3>Masa/Time</h3>
-          <ion-datetime
-            presentation="time"
-            hourCycle="h12"
-            [preferWheel]="true"
-            [showDefaultButtons]="false"
-            [value]="pendingItemTime"
-            (ionChange)="onPendingItemTimeChange($event)"
-          ></ion-datetime>
-        </div>
-      </ion-content>
-      <ion-footer class="time-modal-footer">
-        <div class="time-modal-actions">
-          <button type="button" class="time-modal-btn cancel" (click)="clearItemTime()">Clear</button>
-          <button type="button" class="time-modal-btn cancel" (click)="closeItemTime()">Cancel</button>
-          <button type="button" class="time-modal-btn apply" (click)="applyItemTime()">Set</button>
-        </div>
-      </ion-footer>
-    </ng-template>
-  </ion-modal>
+  <app-booking-time-sheet
+    [title]="itemTimeTitle"
+    [isOpen]="itemTimePicker.open"
+    [value]="itemTimeValue"
+    (timeSelected)="onItemTimeSelected($event)"
+    (dismissed)="closeItemTime()"
+  ></app-booking-time-sheet>
 </ion-content>

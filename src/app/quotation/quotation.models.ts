@@ -18,6 +18,8 @@ export interface QuotationItem {
   activity_date?: string | null;
   check_in_date?: string | null;
   check_out_date?: string | null;
+  check_in_time?: string | null;
+  check_out_time?: string | null;
   is_own?: boolean;
 }
 
@@ -97,6 +99,8 @@ export interface QuotationPayload {
     activity_date?: string | null;
     check_in_date?: string | null;
     check_out_date?: string | null;
+    check_in_time?: string | null;
+    check_out_time?: string | null;
   }>;
 }
 

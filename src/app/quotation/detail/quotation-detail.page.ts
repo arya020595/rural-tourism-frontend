@@ -9,7 +9,7 @@ import { NativeDownloadService } from '../../services/native-download.service';
 import { NetworkService } from '../../services/network.service';
 import { QuotationService } from '../../services/quotation.service';
 import { ToastService } from '../../services/toast.service';
-import { activityDateKey, activityTime } from '../../utils/activity-date.util';
+import { activityDateKey, activityTime, formatTime12h } from '../../utils/activity-date.util';
 import { Quotation, QuotationItem, QUOTATION_STATUS_LABELS } from '../quotation.models';
 
 const MENU_ID = 'quotation-detail-menu';
@@ -101,7 +101,7 @@ export class QuotationDetailPage {
         ? Math.round((Date.parse(`${checkOut}T00:00:00Z`) - Date.parse(`${checkIn}T00:00:00Z`)) / 86400000)
         : 0;
       return {
-        main: `${this.formatDate(checkIn)} – ${this.formatDate(checkOut)}`,
+        main: `${this.withTime(checkIn, item.check_in_time)} – ${this.withTime(checkOut, item.check_out_time)}`,
         sub: nights ? `${nights} malam/night${nights === 1 ? '' : 's'}` : '',
       };
     }
@@ -113,6 +113,11 @@ export class QuotationDetailPage {
       ? `, ${String(Number(match[1]) % 12 || 12).padStart(2, '0')}:${match[2]} ${Number(match[1]) >= 12 ? 'PM' : 'AM'}`
       : '';
     return { main: `${this.formatDate(day)}${timeText}`, sub: '' };
+  }
+
+  private withTime(day: string, time?: string | null): string {
+    const text = formatTime12h(time);
+    return text ? `${this.formatDate(day)}, ${text}` : this.formatDate(day);
   }
 
   get paxText(): string {
