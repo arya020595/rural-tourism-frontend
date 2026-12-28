@@ -5,6 +5,7 @@ import { IonicModule } from '@ionic/angular';
 
 import { SharedModule } from '../../_shared/shared.module';
 import { BookingDateSheetComponent } from '../../booking-forms/components/booking-date-sheet/booking-date-sheet.component';
+import { BookingTimeSheetComponent } from '../../booking-forms/components/booking-time-sheet/booking-time-sheet.component';
 import { QuotationFormPageRoutingModule } from './quotation-form-routing.module';
 import { QuotationFormPage } from './quotation-form.page';
 
@@ -15,6 +16,7 @@ import { QuotationFormPage } from './quotation-form.page';
     IonicModule,
     SharedModule,
     BookingDateSheetComponent,
+    BookingTimeSheetComponent,
     QuotationFormPageRoutingModule,
   ],
   declarations: [QuotationFormPage],

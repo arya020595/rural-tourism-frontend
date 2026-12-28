@@ -47,6 +47,8 @@ export interface BookingDetail extends BookingRow {
   // Accommodation specific
   checkInDate?: string; // YYYY-MM-DD
   checkOutDate?: string; // YYYY-MM-DD
+  checkInTime?: string; // optional, HH:mm:ss
+  checkOutTime?: string;
   nights?: number;
   homestay?: string;
 

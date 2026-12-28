@@ -18,6 +18,8 @@ import {
   BookingDateSheetComponent,
   toDisplayDate,
 } from '../booking-date-sheet/booking-date-sheet.component';
+import { BookingTimeSheetComponent } from '../booking-time-sheet/booking-time-sheet.component';
+import { activityTime, formatTime12h } from '../../../utils/activity-date.util';
 import {
   blockNonMoneyKey,
   formatMoney,
@@ -29,7 +31,7 @@ import {
   templateUrl: './accommodation-booking-form.component.html',
   styleUrls: ['./accommodation-booking-form.component.scss'],
   standalone: true,
-  imports: [CommonModule, FormsModule, IonicModule, BookingDateSheetComponent],
+  imports: [CommonModule, FormsModule, IonicModule, BookingDateSheetComponent, BookingTimeSheetComponent],
 })
 export class AccommodationBookingFormComponent implements OnInit, OnChanges {
   @Input() booking: BookingDetail | null = null;
@@ -58,6 +60,11 @@ export class AccommodationBookingFormComponent implements OnInit, OnChanges {
   /** Which date the calendar sheet is editing; null when it's closed. */
   dateSheetTarget: 'in' | 'out' | null = null;
   readonly displayDate = toDisplayDate;
+  /** Optional planned times, HH:mm. */
+  checkInTime = '';
+  checkOutTime = '';
+  timeSheetTarget: 'in' | 'out' | null = null;
+  readonly displayTime = formatTime12h;
   fullName = '';
   phone = '';
   email = '';
@@ -179,6 +186,8 @@ export class AccommodationBookingFormComponent implements OnInit, OnChanges {
       nationality: this.selectedNationality,
       checkInDate: normalizedCheckIn,
       checkOutDate: normalizedCheckOut,
+      checkInTime: this.checkInTime,
+      checkOutTime: this.checkOutTime,
       fullName: this.fullName,
       phone: this.phone,
       email: this.email,
@@ -199,6 +208,16 @@ export class AccommodationBookingFormComponent implements OnInit, OnChanges {
     }
   }
 
+  openTimeSheet(target: 'in' | 'out'): void {
+    if (!this.isViewMode) this.timeSheetTarget = target;
+  }
+
+  onTimeSelected(time: string): void {
+    if (this.timeSheetTarget === 'in') this.checkInTime = time;
+    if (this.timeSheetTarget === 'out') this.checkOutTime = time;
+    this.timeSheetTarget = null;
+  }
+
   private applyBooking(): void {
     const loaded = this.mode === 'add' ? this.prefill : this.booking;
     if (!loaded) {
@@ -212,6 +231,8 @@ export class AccommodationBookingFormComponent implements OnInit, OnChanges {
     this.checkOutDate = this.normalizeDateForInput(
       loaded.checkOutDate || '',
     );
+    this.checkInTime = activityTime(loaded.checkInTime) || '';
+    this.checkOutTime = activityTime(loaded.checkOutTime) || '';
     this.fullName = loaded.fullName || '';
     this.phone = loaded.phone || '';
     this.email = loaded.email || '';
