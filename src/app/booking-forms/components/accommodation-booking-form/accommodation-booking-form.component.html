@@ -34,85 +34,85 @@
     <h3>{{ formTitle }}</h3>
 
     <div class="field-grid two-col">
-      <div class="field">
-        <label
-          >{{ n(2) }}. Tarikh Daftar Masuk/Check In Date<span class="required"
-            >*</span
-          ></label
-        >
-        <div class="input-with-icon">
-          <input
-            type="text"
-            class="date-display"
-            readonly
-            placeholder="dd/mm/yyyy"
-            [value]="displayDate(checkInDate)"
-            name="accommodationCheckInDisplay"
-            (click)="openDateSheet('in')"
-          />
-          <ion-icon
-            name="calendar-clear-outline"
-            aria-hidden="true"
-            (click)="openDateSheet('in')"
-          ></ion-icon>
+      <div class="field-stack">
+        <div class="field">
+          <label
+            >{{ n(2) }}. Tarikh Daftar Masuk/Check In Date<span class="required"
+              >*</span
+            ></label
+          >
+          <div class="input-with-icon">
+            <input
+              type="text"
+              class="date-display"
+              readonly
+              placeholder="dd/mm/yyyy"
+              [value]="displayDate(checkInDate)"
+              name="accommodationCheckInDisplay"
+              (click)="openDateSheet('in')"
+            />
+            <ion-icon
+              name="calendar-clear-outline"
+              aria-hidden="true"
+              (click)="openDateSheet('in')"
+            ></ion-icon>
+          </div>
+        </div>
+        <div class="field">
+          <label>Masa Daftar Masuk/Check In Time (pilihan/optional)</label>
+          <div class="input-with-icon">
+            <input
+              type="text"
+              class="time-display"
+              readonly
+              placeholder="--:-- --"
+              [value]="displayTime(checkInTime)"
+              name="acCheckInTime"
+              (click)="openTimeSheet('in')"
+            />
+            <ion-icon name="time-outline" aria-hidden="true" (click)="openTimeSheet('in')"></ion-icon>
+          </div>
         </div>
       </div>
 
-      <div class="field">
-        <label
-          >{{ n(3) }}. Tarikh Daftar Keluar/Check Out Date<span class="required"
-            >*</span
-          ></label
-        >
-        <div class="input-with-icon">
-          <input
-            type="text"
-            class="date-display"
-            readonly
-            placeholder="dd/mm/yyyy"
-            [value]="displayDate(checkOutDate)"
-            name="accommodationCheckOutDisplay"
-            (click)="openDateSheet('out')"
-          />
-          <ion-icon
-            name="calendar-clear-outline"
-            aria-hidden="true"
-            (click)="openDateSheet('out')"
-          ></ion-icon>
+      <div class="field-stack">
+        <div class="field">
+          <label
+            >{{ n(3) }}. Tarikh Daftar Keluar/Check Out Date<span class="required"
+              >*</span
+            ></label
+          >
+          <div class="input-with-icon">
+            <input
+              type="text"
+              class="date-display"
+              readonly
+              placeholder="dd/mm/yyyy"
+              [value]="displayDate(checkOutDate)"
+              name="accommodationCheckOutDisplay"
+              (click)="openDateSheet('out')"
+            />
+            <ion-icon
+              name="calendar-clear-outline"
+              aria-hidden="true"
+              (click)="openDateSheet('out')"
+            ></ion-icon>
+          </div>
         </div>
-      </div>
-    </div>
-
-    <div class="field-grid two-col">
-      <div class="field">
-        <label>Masa Daftar Masuk/Check In Time (pilihan/optional)</label>
-        <div class="input-with-icon">
-          <input
-            type="text"
-            class="time-display"
-            readonly
-            placeholder="--:-- --"
-            [value]="displayTime(checkInTime)"
-            name="acCheckInTime"
-            (click)="openTimeSheet('in')"
-          />
-          <ion-icon name="time-outline" aria-hidden="true" (click)="openTimeSheet('in')"></ion-icon>
-        </div>
-      </div>
-
-      <div class="field">
-        <label>Masa Daftar Keluar/Check Out Time (pilihan/optional)</label>
-        <div class="input-with-icon">
-          <input
-            type="text"
-            class="time-display"
-            readonly
-            placeholder="--:-- --"
-            [value]="displayTime(checkOutTime)"
-            name="acCheckOutTime"
-            (click)="openTimeSheet('out')"
-          />
-          <ion-icon name="time-outline" aria-hidden="true" (click)="openTimeSheet('out')"></ion-icon>
+        <div class="field">
+          <label>Masa Daftar Keluar/Check Out Time (pilihan/optional)</label>
+          <div class="input-with-icon">
+            <input
+              type="text"
+              class="time-display"
+              readonly
+              placeholder="--:-- --"
+              [value]="displayTime(checkOutTime)"
+              name="acCheckOutTime"
+              (click)="openTimeSheet('out')"
+            />
+            <ion-icon name="time-outline" aria-hidden="true" (click)="openTimeSheet('out')"></ion-icon>
+          </div>
         </div>
       </div>
     </div>
