@@ -69,6 +69,8 @@ export function mapBookingToDetail(record: any): BookingDetail {
       type === 'Accommodation'
         ? String(record?.check_out_date || '').slice(0, 10)
         : undefined,
+    checkInTime: record?.check_in_time || undefined,
+    checkOutTime: record?.check_out_time || undefined,
     nights:
       type === 'Accommodation'
         ? Number(record?.total_of_night || 0)
