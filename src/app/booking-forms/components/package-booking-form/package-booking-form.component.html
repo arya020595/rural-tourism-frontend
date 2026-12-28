@@ -416,75 +416,77 @@
           </div>
 
           <div class="field-grid two-col" *ngIf="item.productType === 'accommodation'">
-            <div class="field">
-              <label>Tarikh Daftar Masuk/Check-in Date<span class="required">*</span></label>
-              <div class="input-with-icon">
-                <input
-                  type="text"
-                  class="date-display"
-                  readonly
-                  placeholder="dd/mm/yyyy"
-                  [value]="displayDate(item.checkInDate || '')"
-                  name="pkgI1_{{ i }}"
-                  (click)="openItemDateSheet(i, 'checkInDate')"
-                />
-                <ion-icon
-                  name="calendar-clear-outline"
-                  aria-hidden="true"
-                  (click)="openItemDateSheet(i, 'checkInDate')"
-                ></ion-icon>
+            <div class="field-stack">
+              <div class="field">
+                <label>Tarikh Daftar Masuk/Check-in Date<span class="required">*</span></label>
+                <div class="input-with-icon">
+                  <input
+                    type="text"
+                    class="date-display"
+                    readonly
+                    placeholder="dd/mm/yyyy"
+                    [value]="displayDate(item.checkInDate || '')"
+                    name="pkgI1_{{ i }}"
+                    (click)="openItemDateSheet(i, 'checkInDate')"
+                  />
+                  <ion-icon
+                    name="calendar-clear-outline"
+                    aria-hidden="true"
+                    (click)="openItemDateSheet(i, 'checkInDate')"
+                  ></ion-icon>
+                </div>
+              </div>
+              <div class="field" *ngIf="item.productType === 'accommodation'">
+                <label>Masa Daftar Masuk/Check-in Time (pilihan/optional)</label>
+                <div class="input-with-icon">
+                  <input
+                    type="text"
+                    class="time-display"
+                    readonly
+                    placeholder="--:-- --"
+                    [value]="itemTimeDisplay(item.checkInTime)"
+                    name="pkgTI1_{{ i }}"
+                    (click)="openItemTimePicker(i, 'checkInTime')"
+                  />
+                  <ion-icon name="time-outline" aria-hidden="true" (click)="openItemTimePicker(i, 'checkInTime')"></ion-icon>
+                </div>
               </div>
             </div>
-            <div class="field">
-              <label>Tarikh Daftar Keluar/Check-out Date<span class="required">*</span></label>
-              <div class="input-with-icon">
-                <input
-                  type="text"
-                  class="date-display"
-                  readonly
-                  placeholder="dd/mm/yyyy"
-                  [value]="displayDate(item.checkOutDate || '')"
-                  name="pkgO1_{{ i }}"
-                  (click)="openItemDateSheet(i, 'checkOutDate')"
-                />
-                <ion-icon
-                  name="calendar-clear-outline"
-                  aria-hidden="true"
-                  (click)="openItemDateSheet(i, 'checkOutDate')"
-                ></ion-icon>
-              </div>
-            </div>
-          </div>
 
-          <div class="field-grid two-col" *ngIf="item.productType === 'accommodation'">
-            <div class="field">
-              <label>Masa Daftar Masuk/Check-in Time (pilihan/optional)</label>
-              <div class="input-with-icon">
-                <input
-                  type="text"
-                  class="time-display"
-                  readonly
-                  placeholder="--:-- --"
-                  [value]="itemTimeDisplay(item.checkInTime)"
-                  name="pkgTI1_{{ i }}"
-                  (click)="openItemTimePicker(i, 'checkInTime')"
-                />
-                <ion-icon name="time-outline" aria-hidden="true" (click)="openItemTimePicker(i, 'checkInTime')"></ion-icon>
+            <div class="field-stack">
+              <div class="field">
+                <label>Tarikh Daftar Keluar/Check-out Date<span class="required">*</span></label>
+                <div class="input-with-icon">
+                  <input
+                    type="text"
+                    class="date-display"
+                    readonly
+                    placeholder="dd/mm/yyyy"
+                    [value]="displayDate(item.checkOutDate || '')"
+                    name="pkgO1_{{ i }}"
+                    (click)="openItemDateSheet(i, 'checkOutDate')"
+                  />
+                  <ion-icon
+                    name="calendar-clear-outline"
+                    aria-hidden="true"
+                    (click)="openItemDateSheet(i, 'checkOutDate')"
+                  ></ion-icon>
+                </div>
               </div>
-            </div>
-            <div class="field">
-              <label>Masa Daftar Keluar/Check-out Time (pilihan/optional)</label>
-              <div class="input-with-icon">
-                <input
-                  type="text"
-                  class="time-display"
-                  readonly
-                  placeholder="--:-- --"
-                  [value]="itemTimeDisplay(item.checkOutTime)"
-                  name="pkgTO1_{{ i }}"
-                  (click)="openItemTimePicker(i, 'checkOutTime')"
-                />
-                <ion-icon name="time-outline" aria-hidden="true" (click)="openItemTimePicker(i, 'checkOutTime')"></ion-icon>
+              <div class="field" *ngIf="item.productType === 'accommodation'">
+                <label>Masa Daftar Keluar/Check-out Time (pilihan/optional)</label>
+                <div class="input-with-icon">
+                  <input
+                    type="text"
+                    class="time-display"
+                    readonly
+                    placeholder="--:-- --"
+                    [value]="itemTimeDisplay(item.checkOutTime)"
+                    name="pkgTO1_{{ i }}"
+                    (click)="openItemTimePicker(i, 'checkOutTime')"
+                  />
+                  <ion-icon name="time-outline" aria-hidden="true" (click)="openItemTimePicker(i, 'checkOutTime')"></ion-icon>
+                </div>
               </div>
             </div>
           </div>
@@ -760,75 +762,77 @@
           </div>
 
           <div class="field-grid two-col" *ngIf="item.productType === 'accommodation'">
-            <div class="field">
-              <label>Tarikh Daftar Masuk/Check-in Date<span class="required">*</span></label>
-              <div class="input-with-icon">
-                <input
-                  type="text"
-                  class="date-display"
-                  readonly
-                  placeholder="dd/mm/yyyy"
-                  [value]="displayDate(item.checkInDate || '')"
-                  name="pkgI2_{{ i }}"
-                  (click)="openItemDateSheet(i, 'checkInDate')"
-                />
-                <ion-icon
-                  name="calendar-clear-outline"
-                  aria-hidden="true"
-                  (click)="openItemDateSheet(i, 'checkInDate')"
-                ></ion-icon>
+            <div class="field-stack">
+              <div class="field">
+                <label>Tarikh Daftar Masuk/Check-in Date<span class="required">*</span></label>
+                <div class="input-with-icon">
+                  <input
+                    type="text"
+                    class="date-display"
+                    readonly
+                    placeholder="dd/mm/yyyy"
+                    [value]="displayDate(item.checkInDate || '')"
+                    name="pkgI2_{{ i }}"
+                    (click)="openItemDateSheet(i, 'checkInDate')"
+                  />
+                  <ion-icon
+                    name="calendar-clear-outline"
+                    aria-hidden="true"
+                    (click)="openItemDateSheet(i, 'checkInDate')"
+                  ></ion-icon>
+                </div>
+              </div>
+              <div class="field" *ngIf="item.productType === 'accommodation'">
+                <label>Masa Daftar Masuk/Check-in Time (pilihan/optional)</label>
+                <div class="input-with-icon">
+                  <input
+                    type="text"
+                    class="time-display"
+                    readonly
+                    placeholder="--:-- --"
+                    [value]="itemTimeDisplay(item.checkInTime)"
+                    name="pkgTI2_{{ i }}"
+                    (click)="openItemTimePicker(i, 'checkInTime')"
+                  />
+                  <ion-icon name="time-outline" aria-hidden="true" (click)="openItemTimePicker(i, 'checkInTime')"></ion-icon>
+                </div>
               </div>
             </div>
-            <div class="field">
-              <label>Tarikh Daftar Keluar/Check-out Date<span class="required">*</span></label>
-              <div class="input-with-icon">
-                <input
-                  type="text"
-                  class="date-display"
-                  readonly
-                  placeholder="dd/mm/yyyy"
-                  [value]="displayDate(item.checkOutDate || '')"
-                  name="pkgO2_{{ i }}"
-                  (click)="openItemDateSheet(i, 'checkOutDate')"
-                />
-                <ion-icon
-                  name="calendar-clear-outline"
-                  aria-hidden="true"
-                  (click)="openItemDateSheet(i, 'checkOutDate')"
-                ></ion-icon>
-              </div>
-            </div>
-          </div>
 
-          <div class="field-grid two-col" *ngIf="item.productType === 'accommodation'">
-            <div class="field">
-              <label>Masa Daftar Masuk/Check-in Time (pilihan/optional)</label>
-              <div class="input-with-icon">
-                <input
-                  type="text"
-                  class="time-display"
-                  readonly
-                  placeholder="--:-- --"
-                  [value]="itemTimeDisplay(item.checkInTime)"
-                  name="pkgTI2_{{ i }}"
-                  (click)="openItemTimePicker(i, 'checkInTime')"
-                />
-                <ion-icon name="time-outline" aria-hidden="true" (click)="openItemTimePicker(i, 'checkInTime')"></ion-icon>
+            <div class="field-stack">
+              <div class="field">
+                <label>Tarikh Daftar Keluar/Check-out Date<span class="required">*</span></label>
+                <div class="input-with-icon">
+                  <input
+                    type="text"
+                    class="date-display"
+                    readonly
+                    placeholder="dd/mm/yyyy"
+                    [value]="displayDate(item.checkOutDate || '')"
+                    name="pkgO2_{{ i }}"
+                    (click)="openItemDateSheet(i, 'checkOutDate')"
+                  />
+                  <ion-icon
+                    name="calendar-clear-outline"
+                    aria-hidden="true"
+                    (click)="openItemDateSheet(i, 'checkOutDate')"
+                  ></ion-icon>
+                </div>
               </div>
-            </div>
-            <div class="field">
-              <label>Masa Daftar Keluar/Check-out Time (pilihan/optional)</label>
-              <div class="input-with-icon">
-                <input
-                  type="text"
-                  class="time-display"
-                  readonly
-                  placeholder="--:-- --"
-                  [value]="itemTimeDisplay(item.checkOutTime)"
-                  name="pkgTO2_{{ i }}"
-                  (click)="openItemTimePicker(i, 'checkOutTime')"
-                />
-                <ion-icon name="time-outline" aria-hidden="true" (click)="openItemTimePicker(i, 'checkOutTime')"></ion-icon>
+              <div class="field" *ngIf="item.productType === 'accommodation'">
+                <label>Masa Daftar Keluar/Check-out Time (pilihan/optional)</label>
+                <div class="input-with-icon">
+                  <input
+                    type="text"
+                    class="time-display"
+                    readonly
+                    placeholder="--:-- --"
+                    [value]="itemTimeDisplay(item.checkOutTime)"
+                    name="pkgTO2_{{ i }}"
+                    (click)="openItemTimePicker(i, 'checkOutTime')"
+                  />
+                  <ion-icon name="time-outline" aria-hidden="true" (click)="openItemTimePicker(i, 'checkOutTime')"></ion-icon>
+                </div>
               </div>
             </div>
           </div>
