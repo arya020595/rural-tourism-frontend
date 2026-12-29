@@ -1,4 +1,4 @@
-import { activityDateKey, activityTime } from './activity-date.util';
+import { activityDateKey, formatTime12h } from './activity-date.util';
 
 /**
  * Calendar days (YYYY-MM-DD) a package item occupies:
@@ -67,12 +67,15 @@ export function packageItemWhen(item: any): { main: string; sub: string } {
 
   if (type === 'accommodation' || (!type && checkIn)) {
     if (!checkIn) return { main: '-', sub: '' };
-    if (!checkOut) return { main: dmy(checkIn), sub: '' };
+    const withTime = (date: string, time: unknown) =>
+      formatTime12h(time) ? `${dmy(date)}, ${formatTime12h(time)}` : dmy(date);
+    const start = withTime(checkIn, item?.check_in_time ?? item?.checkInTime);
+    if (!checkOut) return { main: start, sub: '' };
     const nights = Math.round(
       (Date.parse(`${checkOut}T00:00:00Z`) - Date.parse(`${checkIn}T00:00:00Z`)) / 86400000,
     );
     return {
-      main: `${dmy(checkIn)} – ${dmy(checkOut)}`,
+      main: `${start} – ${withTime(checkOut, item?.check_out_time ?? item?.checkOutTime)}`,
       sub: `${nights} malam/night${nights === 1 ? '' : 's'}`,
     };
   }
@@ -80,11 +83,6 @@ export function packageItemWhen(item: any): { main: string; sub: string } {
   const raw = item?.activity_date ?? item?.activityDate;
   const day = activityDateKey(raw);
   if (!day) return { main: '-', sub: '' };
-  const time = activityTime(raw);
-  let timeText = '';
-  if (time) {
-    const [h, m] = time.split(':').map(Number);
-    timeText = `, ${String(h % 12 || 12).padStart(2, '0')}:${String(m).padStart(2, '0')} ${h >= 12 ? 'PM' : 'AM'}`;
-  }
-  return { main: `${dmy(day)}${timeText}`, sub: '' };
+  const time = formatTime12h(raw);
+  return { main: `${dmy(day)}${time ? `, ${time}` : ''}`, sub: '' };
 }
